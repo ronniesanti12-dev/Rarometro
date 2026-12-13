@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="RARÓMETRO: siete preguntas, respuestas inesperadas y un reto para compartir con tus amigos. Juega gratis.">
+  <title>RARÓMETRO — ¿Qué tan rara es tu mente?</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10101b;
+      --panel: rgba(26, 27, 45, .88);
+      --panel-2: #202139;
+      --line: rgba(255,255,255,.10);
+      --text: #f7f6ff;
+      --muted: #a7a5bd;
+      --purple: #a78bfa;
+      --pink: #fb7185;
+      --lime: #c4f36b;
+      --cyan: #67e8f9;
+      --shadow: 0 24px 70px rgba(0,0,0,.32);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(124,58,237,.25), transparent 34rem),
+        radial-gradient(ellipse at 88% 18%, rgba(236,72,153,.14), transparent 30rem),
+        radial-gradient(ellipse at 50% 100%, rgba(34,211,238,.09), transparent 34rem),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar { height: 82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.07); }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--text); text-decoration:none; font-weight:950; letter-spacing:-.06em; font-size:1.28rem; }
+    .brand-mark { width:39px; height:39px; display:grid; place-items:center; border-radius:13px; color:#151323; background:linear-gradient(135deg,var(--lime),#8cf0d3); box-shadow:0 6px 24px rgba(196,243,107,.2); font-size:1.25rem; transform:rotate(-5deg); }
+    .brand span:last-child em { color:var(--lime); font-style:normal; }
+    .top-note { color:var(--muted); font-size:.84rem; display:flex; align-items:center; gap:8px; }
+    .online-dot { width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 12px rgba(196,243,107,.7); }
+    main { padding: 48px 0 68px; }
+    .screen { display:none; animation:rise .35s ease both; }
+    .screen.active { display:block; }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .hero { display:grid; grid-template-columns:1.08fr .92fr; gap:48px; align-items:center; min-height:510px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; color:#dfd7ff; background:rgba(167,139,250,.12); border:1px solid rgba(167,139,250,.25); border-radius:999px; font-size:.76rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .eyebrow .spark { color:var(--lime); }
+    h1 { margin:22px 0 18px; font-size:clamp(3.2rem,7.4vw,6.6rem); line-height:.91; letter-spacing:-.085em; font-weight:1000; }
+    h1 .accent { color:var(--lime); display:block; text-shadow:0 8px 42px rgba(196,243,107,.13); }
+    .hero-copy { max-width:540px; color:#c0bed0; font-size:1.08rem; line-height:1.7; margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .btn { border:0; border-radius:14px; padding:15px 21px; font-weight:900; transition:transform .16s ease,filter .16s ease,box-shadow .16s ease; display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none; }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.06); }
+    .btn:active { transform:translateY(0); }
+    .btn-primary { color:#171526; background:var(--lime); box-shadow:0 10px 28px rgba(196,243,107,.2); }
+    .btn-secondary { color:var(--text); background:rgba(255,255,255,.06); border:1px solid var(--line); }
+    .btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .tiny-note { margin-top:14px; color:#8d8ba4; font-size:.78rem; }
+    .preview-wrap { position:relative; min-height:440px; display:grid; place-items:center; }
+    .orb { position:absolute; width:290px; height:290px; border-radius:50%; background:linear-gradient(140deg,rgba(167,139,250,.3),rgba(251,113,133,.18)); filter:blur(2px); }
+    .float-card { position:absolute; z-index:2; border:1px solid rgba(255,255,255,.12); background:rgba(27,28,47,.88); box-shadow:var(--shadow); backdrop-filter:blur(16px); border-radius:18px; padding:13px 16px; }
+    .float-card.one { left:0; top:70px; transform:rotate(-7deg); }
+    .float-card.two { right:-5px; bottom:65px; transform:rotate(6deg); }
+    .float-card small { display:block; color:var(--muted); font-size:.68rem; margin-bottom:5px; }
+    .float-card strong { font-size:.94rem; }
+    .game-preview { position:relative; z-index:1; width:min(340px,88%); border:1px solid rgba(255,255,255,.14); background:linear-gradient(160deg,rgba(39,39,65,.98),rgba(22,22,39,.98)); border-radius:28px; padding:24px; box-shadow:0 32px 85px rgba(0,0,0,.42); transform:rotate(2deg); }
+    .preview-top { display:flex; justify-content:space-between; color:var(--muted); font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .preview-bars { display:flex; gap:5px; margin:17px 0 24px; }
+    .preview-bars i { height:5px; flex:1; background:rgba(255,255,255,.12); border-radius:99px; }
+    .preview-bars i:first-child,.preview-bars i:nth-child(2),.preview-bars i:nth-child(3) { background:var(--lime); }
+    .preview-q { font-weight:900; font-size:1.45rem; line-height:1.15; letter-spacing:-.04em; margin-bottom:18px; }
+    .preview-answer { color:#b9b6cb; font-size:.85rem; background:rgba(255,255,255,.055); border:1px solid var(--line); padding:13px; border-radius:12px; }
+    .preview-pill { margin-top:14px; display:inline-flex; gap:7px; color:var(--lime); font-size:.75rem; font-weight:800; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-top:28px; }
+    .stat { border:1px solid var(--line); background:rgba(255,255,255,.035); border-radius:17px; padding:16px 18px; }
+    .stat b { display:block; font-size:1.2rem; letter-spacing:-.04em; }
+    .stat span { color:var(--muted); font-size:.76rem; }
+    .bestline { margin-top:22px; color:#9f9db3; font-size:.84rem; }
+    .bestline strong { color:var(--lime); }
+    .game-card,.result-card { width:min(760px,100%); margin:0 auto; border:1px solid rgba(255,255,255,.12); background:linear-gradient(145deg,rgba(34,35,59,.96),rgba(23,23,41,.96)); border-radius:28px; padding:clamp(22px,5vw,42px); box-shadow:var(--shadow); }
+    .game-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+    .game-label { font-weight:900; font-size:.8rem; color:#d5d1e8; text-transform:uppercase; letter-spacing:.1em; }
+    .timer { display:flex; align-items:center; gap:8px; padding:9px 13px; border-radius:999px; color:var(--lime); background:rgba(196,243,107,.10); border:1px solid rgba(196,243,107,.2); font-weight:950; font-variant-numeric:tabular-nums; min-width:90px; justify-content:center; }
+    .timer.warning { color:#fda4af; background:rgba(251,113,133,.12); border-color:rgba(251,113,133,.28); }
+    .progress-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.77rem; margin-bottom:9px; }
+    .progress-track { height:7px; background:rgba(255,255,255,.09); border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; width:14.28%; background:linear-gradient(90deg,var(--purple),var(--pink),var(--lime)); border-radius:99px; transition:width .25s ease; }
+    .category { margin:35px 0 10px; color:var(--cyan); font-size:.76rem; text-transform:uppercase; font-weight:900; letter-spacing:.13em; }
+    .question { font-size:clamp(1.8rem,5vw,3rem); line-height:1.07; letter-spacing:-.065em; margin:0 0 27px; font-weight:950; }
+    .answer-label { display:block; color:#bbb8cc; font-weight:700; font-size:.84rem; margin-bottom:9px; }
+    .answer-input { display:block; width:100%; border:1px solid rgba(255,255,255,.15); background:rgba(8,9,20,.36); color:var(--text); border-radius:14px; padding:16px 17px; font-size:1rem; transition:border .16s ease,box-shadow .16s ease; }
+    .answer-input::placeholder { color:#77758d; }
+    .answer-input:focus { border-color:var(--purple); box-shadow:0 0 0 4px rgba(167,139,250,.12); outline:0; }
+    .input-help { display:flex; justify-content:space-between; gap:12px; color:#85839b; font-size:.73rem; margin-top:8px; }
+    .game-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; }
+    .feedback { text-align:center; }
+    .feedback-emoji { font-size:3.3rem; line-height:1; margin:5px 0 15px; }
+    .feedback h2 { font-size:clamp(2rem,6vw,3.8rem); margin:0 0 8px; letter-spacing:-.07em; }
+    .feedback-sub { color:var(--muted); margin:0 auto 23px; max-width:460px; line-height:1.6; }
+    .points { display:inline-flex; align-items:baseline; gap:7px; border-radius:16px; background:rgba(196,243,107,.1); border:1px solid rgba(196,243,107,.22); padding:12px 19px; margin-bottom:23px; }
+    .points strong { font-size:2.2rem; color:var(--lime); letter-spacing:-.06em; }
+    .points span { color:#d4d1e2; font-size:.8rem; font-weight:800; }
+    .answer-recap { padding:13px 16px; margin:0 auto 22px; max-width:440px; border-radius:13px; background:rgba(255,255,255,.045); color:#d7d4e4; overflow-wrap:anywhere; }
+    .fineprint { color:#85839b; font-size:.72rem; line-height:1.5; margin-top:18px; }
+    .result-head { text-align:center; }
+    .result-overline { color:var(--muted); text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; font-weight:900; }
+    .result-score { font-size:clamp(4.5rem,15vw,8rem); line-height:.96; letter-spacing:-.1em; font-weight:1000; color:var(--lime); margin:12px 0 3px; text-shadow:0 12px 42px rgba(196,243,107,.14); }
+    .result-score small { font-size:.24em; letter-spacing:-.04em; color:#b5b2c7; }
+    .result-title { font-size:clamp(1.65rem,5vw,2.4rem); margin:8px 0; letter-spacing:-.06em; }
+    .result-desc { color:var(--muted); line-height:1.6; max-width:490px; margin:0 auto; }
+    .result-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:11px; margin:25px 0 28px; }
+    .breakdown { border-top:1px solid var(--line); padding-top:22px; }
+    .breakdown h3 { margin:0 0 13px; font-size:.9rem; }
+    .answer-list { display:grid; gap:8px; }
+    .answer-row { display:flex; align-items:center; justify-content:space-between; gap:12px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.055); padding:11px 13px; border-radius:12px; }
+    .answer-row .qname { min-width:0; }
+    .answer-row small { display:block; color:#9693aa; font-size:.68rem; margin-bottom:3px; }
+    .answer-row strong { display:block; font-size:.84rem; overflow-wrap:anywhere; }
+    .answer-points { flex-shrink:0; color:var(--lime); font-size:.8rem; font-weight:950; }
+    .footer { border-top:1px solid rgba(255,255,255,.07); padding:19px 0 27px; display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between; color:#77758d; font-size:.72rem; line-height:1.5; }
+    .toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 17px; border:1px solid var(--line); background:#292943; color:white; border-radius:13px; box-shadow:var(--shadow); font-size:.84rem; font-weight:800; transition:all .22s ease; z-index:10; text-align:center; max-width:calc(100% - 28px); }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    @media (max-width:780px) {
+      main { padding-top:30px; }
+      .hero { grid-template-columns:1fr; gap:10px; min-height:auto; }
+      .hero-copy { font-size:1rem; }
+      .preview-wrap { min-height:380px; }
+      .game-preview { width:min(330px,82%); }
+      .float-card.one { left:2%; top:40px; }
+      .float-card.two { right:0; bottom:45px; }
+      .topbar { height:70px; }
+      .top-note { font-size:.72rem; }
+    }
+    @media (max-width:480px) {
+      .shell { width:min(100% - 24px,1120px); }
+      .brand { font-size:1.12rem; }
+      .brand-mark { width:35px; height:35px; }
+      .top-note { max-width:120px; text-align:right; line-height:1.25; }
+      h1 { font-size:clamp(3rem,16vw,4.4rem); }
+      .stats { gap:8px; }
+      .stat { padding:12px 11px; }
+      .stat b { font-size:1.05rem; }
+      .stat span { font-size:.68rem; }
+      .preview-wrap { min-height:345px; }
+      .float-card { padding:10px 12px; }
+      .float-card strong { font-size:.8rem; }
+      .game-card,.result-card { border-radius:21px; padding:21px 17px; }
+      .category { margin-top:29px; }
+      .game-actions { align-items:stretch; }
+      .game-actions .btn { flex:1; padding:14px 12px; }
+      .result-actions .btn { width:100%; }
+      .answer-row { align-items:flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="RARÓMETRO, inicio" id="brandHome">
+        <span class="brand-mark">✳</span><span>RARÓ<em>METRO</em></span>
+      </a>
+      <div class="top-note"><span class="online-dot"></span> Un reto distinto cada partida</div>
+    </header>
+
+    <main>
+      <section class="screen active" id="homeScreen" aria-labelledby="heroTitle">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="spark">✦</span> 7 preguntas · 25 segundos · 0 excusas</div>
+            <h1 id="heroTitle">¿Tu mente es <span class="accent">rarísima?</span></h1>
+            <p class="hero-copy">Responde lo primero que se te ocurra. Cuanto menos típica sea tu respuesta, más puntos te llevas. Después reta a tus amigos y descubre quién tiene la imaginación más inesperada.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="playButton">Jugar ahora <span aria-hidden="true">↗</span></button>
+              <button class="btn btn-secondary" id="dailyButton">✦ Reto del día</button>
+            </div>
+            <p class="tiny-note">Gratis · Sin registro · Tus respuestas se quedan en tu dispositivo</p>
+            <div class="stats">
+              <div class="stat"><b>7</b><span>preguntas por ronda</span></div>
+              <div class="stat"><b>25 s</b><span>para responder</span></div>
+              <div class="stat"><b>100</b><span>puntos posibles</span></div>
+            </div>
+            <div class="bestline" id="bestLine">Tu mejor marca: <strong>todavía no has jugado</strong></div>
+          </div>
+          <div class="preview-wrap" aria-hidden="true">
+            <div class="orb"></div>
+            <div class="float-card one"><small>RESPUESTA DEL DÍA</small><strong>Un pingüino con chanclas 🐧</strong></div>
+            <div class="game-preview">
+              <div class="preview-top"><span>RARÓMETRO</span><span>03 / 07</span></div>
+              <div class="preview-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="preview-q">Di algo que tenga teclas y no sea un piano.</div>
+              <div class="preview-answer">⌨️ &nbsp; Una calculadora antigua...</div>
+              <div class="preview-pill">✦ &nbsp; RESPUESTA ORIGINAL</div>
+            </div>
+            <div class="float-card two"><small>OBJETIVO</small><strong>Supera a tu grupo 🔥</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="gameScreen" aria-labelledby="questionText">
+        <div class="game-card">
+          <div class="game-head">
+            <div class="game-label">✳ Reto en marcha</div>
+            <div class="timer" id="timer" aria-live="off"><span>◷</span><span id="timerText">25</span>s</div>
+          </div>
+          <div class="progress-meta"><span id="questionCounter">PREGUNTA 1 DE 7</span><span id="progressPercent">14%</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Progreso de la partida" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="category" id="questionCategory">IMAGINACIÓN</div>
+          <h2 class="question" id="questionText">Di algo que tenga ruedas y no sea un coche.</h2>
+          <form id="answerForm" autocomplete="off">
+            <label class="answer-label" for="answerInput">Tu respuesta (¡la primera que se te ocurra!)</label>
+            <input class="answer-input" id="answerInput" name="answer" type="text" maxlength="60" minlength="2" placeholder="Escribe tu respuesta aquí..." required aria-describedby="inputHelp">
+            <div class="input-help" id="inputHelp"><span>No hay respuestas incorrectas.</span><span id="charCount">0/60</span></div>
+            <div class="game-actions">
+              <button class="btn btn-secondary" type="button" id="quitButton">Salir</button>
+              <button class="btn btn-primary" type="submit" id="submitButton">Enviar respuesta ↗</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen" id="feedbackScreen" aria-labelledby="feedbackTitle">
+        <div class="game-card feedback">
+          <div class="feedback-emoji" id="feedbackEmoji">✨</div>
+          <div class="eyebrow">Respuesta registrada</div>
+          <h2 id="feedbackTitle">¡Bastante original!</h2>
+          <p class="feedback-sub" id="feedbackText">No es la primera respuesta que se le ocurre a todo el mundo.</p>
+          <div class="points"><strong id="earnedPoints">12</strong><span> PUNTOS DE RAREZA</span></div>
+          <div class="answer-recap" id="answerRecap">Tu respuesta: «un patinete volador»</div>
+          <button class="btn btn-primary" id="nextButton">Siguiente pregunta ↗</button>
+          <p class="fineprint">La rareza es una estimación lúdica del juego, no una estadística real ni una evaluación de tu personalidad.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
+        <div class="result-card">
+          <div class="result-head">
+            <div class="result-overline">Tu resultado en RARÓMETRO</div>
+            <div class="result-score" id="finalScore">82<small>/100</small></div>
+            <h2 class="result-title" id="resultTitle">MENTE EXTRAORDINARIA ✨</h2>
+            <p class="result-desc" id="resultDescription">Tu imaginación acaba de hacer algo inesperado. Ahora toca presumir un poquito.</p>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="shareButton">Compartir mi resultado ↗</button>
+              <button class="btn btn-secondary" id="againButton">Volver a jugar ↻</button>
+            </div>
+          </div>
+          <div class="breakdown">
+            <h3>Así fue tu partida</h3>
+            <div class="answer-list" id="answerList"></div>
+          </div>
+          <p class="fineprint">La puntuación se calcula en este dispositivo con una regla sencilla de respuestas típicas y originalidad del texto. No se envían respuestas a ningún servidor.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> RARÓMETRO · Hecho para mentes poco convencionales.</span>
+      <span>Juego gratuito · Sin cuentas · Sin recopilación de datos</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const QUESTIONS = [
+        { category: 'Cosas cotidianas', text: 'Di algo que tenga ruedas y no sea un coche.', common: ['bicicleta','patinete','moto','carrito','maleta','silla','camion','autobus','patines','carro'] },
+        { category: 'En casa', text: 'Nombra algo que encuentres en una cocina.', common: ['cuchillo','tenedor','plato','vaso','sarten','nevera','frigorifico','microondas','cuchara','olla'] },
+        { category: 'Tecnología', text: 'Di algo que tenga teclas y no sea un piano.', common: ['teclado','ordenador','computadora','portatil','calculadora','mando','telefono','movil'] },
+        { category: 'Animales', text: 'Nombra un animal que no querrías encontrar en tu baño.', common: ['serpiente','rata','cucaracha','araña','cocodrilo','tiburon','raton','murcielago'] },
+        { category: 'Objetos', text: 'Di algo que siempre parece desaparecer cuando lo necesitas.', common: ['llaves','calcetines','mando','movil','cargador','gafas','boligrafo','monedas'] },
+        { category: 'Comida', text: 'Nombra algo que jamás pondrías en una pizza.', common: ['chocolate','helado','fresas','platano','yogur','cereales','galletas','caramelos'] },
+        { category: 'Imaginación', text: 'Di algo que llevarías a una isla desierta.', common: ['agua','comida','telefono','cuchillo','tienda','brujula','linterna','manta'] },
+        { category: 'Cosas pequeñas', text: 'Nombra algo que pueda caber dentro de un zapato.', common: ['calcetin','piedra','moneda','papel','llave','arena','chicle','caramelo'] },
+        { category: 'Sonidos', text: 'Di algo que haga ruido por la noche.', common: ['grillo','perro','gato','coche','viento','vecino','reloj','television','moto'] },
+        { category: 'Colores', text: 'Nombra algo que normalmente no sea de color azul.', common: ['platano','tomate','fresa','naranja','limon','hierba','leche','carbon'] },
+        { category: 'Profesiones', text: 'Di una profesión que sería rarísima en la Luna.', common: ['socorrista','pescador','jardinero','taxista','camarero','cartero','granjero'] },
+        { category: 'Objetos', text: 'Nombra algo que tenga tapa pero no sea una botella.', common: ['olla','caja','boligrafo','tarro','sarten','inodoro','portatil','cubo'] },
+        { category: 'Naturaleza', text: 'Di algo que puedas encontrar en un bosque.', common: ['arbol','hoja','seta','pajaro','ardilla','piedra','flor','hongo'] },
+        { category: 'Comida', text: 'Nombra una comida que sería incómoda de comer en un autobús.', common: ['sopa','espaguetis','hamburguesa','helado','sandia','costillas','yogur'] },
+        { category: 'Viajes', text: 'Di algo que no debería faltar en una maleta.', common: ['ropa','zapatos','cepillo','cargador','pasaporte','toalla','pijama','neceser'] },
+        { category: 'Cosas raras', text: 'Nombra algo que sería muy extraño regalar en un cumpleaños.', common: ['piedra','ladrillo','cebolla','patata','escoba','calcetin','lata',' ladrillo'] },
+        { category: 'Deportes', text: 'Di algo que sería absurdo usar como pelota.', common: ['sandia','huevo','zapato','ordenador','vaso','telefono','libro','silla'] },
+        { category: 'En clase', text: 'Nombra algo que no querrías oír durante un examen.', common: ['explosion','alarma','gritos','ronquidos','musica','llanto','timbre'] },
+        { category: 'Animales', text: 'Di un animal que sería pésimo como compañero de piso.', common: ['leon','tigre','elefante','cocodrilo','oso','hipopotamo','jirafa','serpiente'] },
+        { category: 'Objetos', text: 'Nombra algo que no debería estar en una nevera.', common: ['zapatos','libros','telefono','ropa','juguetes','dinero','ordenador'] },
+        { category: 'Imaginación', text: 'Di un superpoder bastante inútil.', common: ['volar','invisibilidad','leer_mentes','superfuerza','teletransportarse','velocidad'] },
+        { category: 'Comida', text: 'Nombra algo que sea difícil comer sin hacer ruido.', common: ['patatas','manzana','zanahoria','galletas','nachos','apio','patatas_fritas'] },
+        { category: 'Cosas cotidianas', text: 'Di algo que sería rarísimo llevar a una boda.', common: ['pijama','casco','tabla','patinete','saco','pelota','sombrilla'] },
+        { category: 'Naturaleza', text: 'Nombra algo que no te gustaría pisar descalzo.', common: ['lego','cristal','piedra','clavo','caracol','cactus','erizo','chicle'] },
+        { category: 'Tecnología', text: 'Di un aparato que no debería tener conexión a internet.', common: ['tostadora','nevera','lavadora','microondas','cepillo','aspiradora'] },
+        { category: 'Lugares', text: 'Nombra un sitio donde sería raro ponerse a cantar.', common: ['biblioteca','funeral','hospital','examen','ascensor','museo','iglesia'] },
+        { category: 'Objetos', text: 'Di algo que no te gustaría que se rompiera justo hoy.', common: ['movil','ordenador','gafas','coche','nevera','television','reloj'] },
+        { category: 'Imaginación', text: 'Nombra algo que un extraterrestre encontraría confuso en la Tierra.', common: ['dinero','semaforo','ascensor','zapatos','espejo','paraguas','reloj'] },
+        { category: 'Animales', text: 'Di un animal que sería muy raro ver en un supermercado.', common: ['jirafa','tiburon','elefante','delfin','leon','canguro','ballena'] },
+        { category: 'Cosas cotidianas', text: 'Nombra algo que debería tener un botón de apagado.', common: ['mosquito','alarma','vecino','trafico','lunes','ruido','calor','despertador'] }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const screens = ['homeScreen','gameScreen','feedbackScreen','resultScreen'].map($);
+      const state = {
+        questions: [], index: 0, answers: [], timerId: null, seconds: 25,
+        mode: 'random', used: new Set(), lastPoints: 0, currentAnswer: '',
+        startedAt: 0
+      };
+      const BEST_KEY = 'rarometro_best_v1';
+      const SEEN_KEY = 'rarometro_daily_v1';
+      const normalise = (value) => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      const safeRead = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+      const safeWrite = (key, value) => { try { localStorage.setItem(key, value); } catch { /* El juego sigue funcionando sin almacenamiento. */ } };
+
+      function showScreen(id) {
+        screens.forEach(screen => screen.classList.toggle('active', screen.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function shuffle(items) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+      function seededShuffle(items, seedText) {
+        let seed = 0;
+        for (let i = 0; i < seedText.length; i++) seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
+        const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+      function todayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      }
+      function updateBestLine() {
+        const best = Number(safeRead(BEST_KEY) || 0);
+        $('bestLine').innerHTML = best > 0 ? `Tu mejor marca: <strong>${best}/100</strong>` : 'Tu mejor marca: <strong>todavía no has jugado</strong>';
+      }
+      function startGame(mode) {
+        stopTimer();
+        state.mode = mode;
+        const selected = mode === 'daily' ? seededShuffle(QUESTIONS, todayKey()).slice(0,7) : shuffle(QUESTIONS).slice(0,7);
+        state.questions = selected;
+        state.index = 0;
+        state.answers = [];
+        state.used = new Set();
+        state.startedAt = Date.now();
+        showScreen('gameScreen');
+        renderQuestion();
+      }
+      function renderQuestion() {
+        const q = state.questions[state.index];
+        const n = state.index + 1;
+        $('questionCounter').textContent = `PREGUNTA ${n} DE 7`;
+        $('progressPercent').textContent = `${Math.round(n/7*100)}%`;
+        $('progressFill').style.width = `${n/7*100}%`;
+        $('progressTrack').setAttribute('aria-valuenow', String(n));
+        $('questionCategory').textContent = q.category;
+        $('questionText').textContent = q.text;
+        $('answerInput').value = '';
+        $('charCount').textContent = '0/60';
+        $('submitButton').disabled = false;
+        showScreen('gameScreen');
+        startTimer();
+        window.setTimeout(() => $('answerInput').focus({ preventScroll: true }), 120);
+      }
+      function startTimer() {
+        stopTimer();
+        state.seconds = 25;
+        updateTimer();
+        state.timerId = window.setInterval(() => {
+          state.seconds -= 1;
+          updateTimer();
+          if (state.seconds <= 0) {
+            stopTimer();
+            recordAnswer('', true);
+          }
+        }, 1000);
+      }
+      function stopTimer() {
+        if (state.timerId !== null) {
+          window.clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+      function updateTimer() {
+        $('timerText').textContent = String(state.seconds).padStart(2,'0');
+        $('timer').classList.toggle('warning', state.seconds <= 7);
+      }
+      function estimateRarity(answer, question) {
+        const clean = normalise(answer);
+        if (!clean) return { points: 0, level: 'SIN RESPUESTA', emoji: '⌛', title: '¡Se acabó el tiempo!', message: 'La próxima vez, dispara la primera idea que se te pase por la cabeza.' };
+        if (state.used.has(clean)) return { points: 2, level: 'REPETIDA', emoji: '🔁', title: '¡Esa ya la habías usado!', message: 'Repetir una respuesta resta sorpresa. Prueba algo distinto en la siguiente.' };
+        state.used.add(clean);
+        const tokens = clean.split(' ').filter(Boolean);
+        const common = question.common.map(normalise);
+        const isCommon = common.some(item => item === clean || (tokens.length === 1 && item.split(' ').includes(tokens[0])));
+        if (isCommon) return { points: 3, level: 'MUY TÍPICA', emoji: '🙂', title: '¡Clásica total!', message: 'Es una respuesta bastante típica. La imaginación todavía puede sorprendernos.' };
+        const commonTokens = new Set(common.flatMap(item => item.split(' ')));
+        const sharesCommonWord = tokens.some(token => commonTokens.has(token));
+        let points = 9;
+        if (tokens.length >= 2) points += 1;
+        if (tokens.length >= 4) points += 1;
+        if (clean.length >= 16) points += 1;
+        if (clean.length >= 28) points += 1;
+        if (/[kxwzq]/.test(clean)) points += 1;
+        if (sharesCommonWord) points -= 2;
+        points = Math.max(5, Math.min(14, points));
+        if (points >= 12) return { points, level: 'RARÍSIMA', emoji: '🤯', title: '¡Eso sí que es inesperado!', message: 'Tu respuesta se sale de lo habitual. Tu imaginación está en otra dimensión.' };
+        if (points >= 9) return { points, level: 'ORIGINAL', emoji: '✨', title: '¡Bastante original!', message: 'No es la primera respuesta que se le ocurre a todo el mundo. Bien jugado.' };
+        return { points, level: 'POCO COMÚN', emoji: '😎', title: '¡Buena ocurrencia!', message: 'Has encontrado un camino diferente. Sigue así.' };
+      }
+      function recordAnswer(answer, timedOut = false) {
+        stopTimer();
+        state.currentAnswer = answer.trim();
+        const q = state.questions[state.index];
+        const rating = estimateRarity(state.currentAnswer, q);
+        state.lastPoints = rating.points;
+        state.answers.push({ question: q.text, answer: state.currentAnswer, points: rating.points, level: rating.level });
+        $('feedbackEmoji').textContent = timedOut ? '⌛' : rating.emoji;
+        $('feedbackTitle').textContent = rating.title;
+        $('feedbackText').textContent = timedOut ? 'El reloj ha llegado a cero. ¡En la siguiente pregunta tendrás otra oportunidad!' : rating.message;
+        $('earnedPoints').textContent = String(rating.points);
+        $('answerRecap').textContent = state.currentAnswer ? `Tu respuesta: «${state.currentAnswer}»` : 'No has escrito ninguna respuesta.';
+        $('nextButton').textContent = state.index === 6 ? 'Ver mi resultado ✦' : 'Siguiente pregunta ↗';
+        showScreen('feedbackScreen');
+      }
+      function finishGame() {
+        stopTimer();
+        const raw = state.answers.reduce((sum, item) => sum + item.points, 0);
+        const score = Math.round(raw / (7 * 14) * 100);
+        const best = Number(safeRead(BEST_KEY) || 0);
+        if (score > best) safeWrite(BEST_KEY, String(score));
+        const tiers = score >= 85
+          ? ['LEYENDA DE LO EXTRAÑO 🛸', 'Tu imaginación acaba de abrir una puerta que nadie sabía que existía. ¡Reta a tus amigos!']
+          : score >= 65
+            ? ['MENTE EXTRAORDINARIA ✨', 'Tienes respuestas que no se ven todos los días. Ahora toca presumir un poquito.']
+            : score >= 40
+              ? ['ORIGINAL EN PROGRESO 😎', 'Vas encontrando caminos distintos. Otra partida y quizá rompas tu récord.']
+              : ['MENTE CLÁSICA 🙂', 'Has ido a lo seguro. ¡La próxima ronda es una nueva oportunidad para sorprender!'];
+        $('finalScore').innerHTML = `${score}<small>/100</small>`;
+        $('resultTitle').textContent = tiers[0];
+        $('resultDescription').textContent = tiers[1];
+        $('answerList').replaceChildren();
+        state.answers.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'answer-row';
+          const left = document.createElement('div');
+          left.className = 'qname';
+          const small = document.createElement('small');
+          small.textContent = `PREGUNTA ${index + 1} · ${item.level}`;
+          const strong = document.createElement('strong');
+          strong.textContent = item.answer || 'Sin respuesta';
+          left.append(small, strong);
+          const right = document.createElement('div');
+          right.className = 'answer-points';
+          right.textContent = `+${item.points} pts`;
+          row.append(left, right);
+          $('answerList').append(row);
+        });
+        updateBestLine();
+        showScreen('resultScreen');
+      }
+      function nextQuestion() {
+        if (state.index >= 6) finishGame();
+        else { state.index += 1; renderQuestion(); }
+      }
+      function shareText() {
+        const score = $('finalScore').textContent.replace('/100','').trim();
+        return `He conseguido ${score}/100 en RARÓMETRO 🧠✨ ¿Puedes superar mi puntuación? Juega gratis: ${window.location.href}`;
+      }
+      async function shareResult() {
+        const text = shareText();
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: 'Mi resultado en RARÓMETRO', text, url: window.location.href });
+          } else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            toast('¡Resultado copiado! Pégalo en tu grupo.');
+          } else {
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.setAttribute('readonly','');
+            helper.style.position = 'absolute'; helper.style.left = '-9999px';
+            document.body.append(helper); helper.select();
+            const ok = document.execCommand('copy'); helper.remove();
+            toast(ok ? '¡Resultado copiado! Pégalo en tu grupo.' : 'No se pudo copiar. Selecciona tu puntuación para compartirla.');
+          }
+        } catch (error) {
+          if (error && error.name !== 'AbortError') toast('No se pudo abrir la opción de compartir.');
+        }
+      }
+      let toastTimer = null;
+      function toast(message) {
+        const el = $('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      $('playButton').addEventListener('click', () => startGame('random'));
+      $('dailyButton').addEventListener('click', () => startGame('daily'));
+      $('brandHome').addEventListener('click', (event) => { event.preventDefault(); stopTimer(); showScreen('homeScreen'); });
+      $('quitButton').addEventListener('click', () => { stopTimer(); showScreen('homeScreen'); });
+      $('answerForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const answer = $('answerInput').value.trim();
+        if (answer.length < 2) { toast('Escribe al menos dos caracteres.'); $('answerInput').focus(); return; }
+        recordAnswer(answer, false);
+      });
+      $('answerInput').addEventListener('input', () => { $('charCount').textContent = `${$('answerInput').value.length}/60`; });
+      $('nextButton').addEventListener('click', nextQuestion);
+      $('againButton').addEventListener('click', () => startGame('random'));
+      $('shareButton').addEventListener('click', shareResult);
+      $('year').textContent = String(new Date().getFullYear());
+      updateBestLine();
+    })();
+  </script>
+</body>
+</html>
