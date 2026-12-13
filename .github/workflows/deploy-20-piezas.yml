@@ -1,0 +1,43 @@
+name: Deploy 20 PIEZAS to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "20-piezas/**"
+      - ".github/workflows/deploy-20-piezas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-20-piezas
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload 20 PIEZAS site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./20-piezas
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
