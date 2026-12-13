@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="description" content="20 PIEZAS: veinte personas aportan una idea cada una y crean algo que nadie podría hacer por su cuenta.">
+  <meta property="og:title" content="20 PIEZAS — Nadie crea solo">
+  <meta property="og:description" content="Veinte personas. Veinte piezas. Una creación colectiva.">
+  <title>20 PIEZAS — Nadie crea solo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="20 Piezas inicio"><span class="brand-symbol">2<span>0</span></span><span>PIE<span class="brand-soft">ZAS</span></span></a>
+    <nav><a href="#experimentos">Experimentos</a><a href="#reglas">La idea</a></nav>
+    <button class="btn btn-ghost btn-small" id="create-top">Crear experimento <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> UN EXPERIMENTO ABIERTO A INTERNET</div>
+        <h1>Nadie crea<br><em>solo.</em></h1>
+        <p class="hero-lead">Veinte personas. Veinte piezas. Una creación que ninguna habría imaginado por separado.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#experimentos">Entrar al experimento <span>↓</span></a>
+          <a class="link-arrow" href="#reglas">Entender la idea <span>↗</span></a>
+        </div>
+        <div class="hero-foot"><span class="pulse"></span> <b>20 plazas</b><span class="muted">·</span><span class="muted">Una aportación por persona</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Veinte piezas abstractas conectadas">
+        <div class="visual-grid"></div>
+        <div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring ring-c"></div>
+        <div class="visual-core"><strong>20</strong><small>PIEZAS<br>UNA IDEA</small></div>
+        <span class="tile tile-a">✳</span><span class="tile tile-b">◈</span><span class="tile tile-c">⌁</span><span class="tile tile-d">✦</span><span class="tile tile-e">⌘</span>
+        <div class="visual-tag"><span></span> CONSTRUYENDO EN COMÚN</div>
+      </div>
+    </section>
+
+    <section class="ticker"><div>NO HAY ESPECTADORES <b>✳</b> SOLO PARTICIPANTES <b>✳</b> CADA IDEA CAMBIA EL RESULTADO <b>✳</b> NO HAY ESPECTADORES <b>✳</b> SOLO PARTICIPANTES <b>✳</b></div></section>
+
+    <section class="section" id="experimentos">
+      <div class="section-head">
+        <div><div class="eyebrow muted">01 / EN MARCHA</div><h2>Ideas que necesitan<br><span class="lime-text">tu pieza.</span></h2><p>Entra en una creación o abre una desde cero.</p></div>
+        <button class="btn btn-outline" id="create-main">＋ Crear experimento</button>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar experimentos">
+          <button class="filter active" data-filter="all">Todos</button>
+          <button class="filter" data-filter="world">Mundos</button>
+          <button class="filter" data-filter="story">Historias</button>
+          <button class="filter" data-filter="object">Objetos</button>
+          <button class="filter" data-filter="mine">Los míos</button>
+        </div>
+        <span class="toolbar-note"><span class="pulse"></span> PROYECTOS ABIERTOS</span>
+      </div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="empty-state"><div class="empty-mark">✳</div><h3>Este espacio está esperando una idea.</h3><p>Podrías ser la primera persona en empezarla.</p><button class="btn btn-lime" id="empty-create">Crear experimento ↗</button></div>
+      <p class="demo-note"><span>ⓘ</span> Prototipo de demostración: los datos se guardan en este navegador. La sincronización entre personas y dispositivos se habilitará al conectar el backend.</p>
+    </section>
+
+    <section class="manifesto" id="reglas">
+      <div class="manifesto-inner">
+        <div class="eyebrow muted">02 / CÓMO FUNCIONA</div>
+        <div class="manifesto-layout">
+          <div><h2>Una regla.<br><span>Veinte perspectivas.</span></h2><p class="manifesto-intro">No vienes a mirar lo que otros hacen. Vienes a dejar algo que cambie el resultado.</p></div>
+          <div class="steps">
+            <article><span>01</span><div><h3>Abre una idea</h3><p>Define qué queréis crear y deja veinte espacios para la imaginación de otros.</p></div></article>
+            <article><span>02</span><div><h3>Aporta una pieza</h3><p>Una persona, una aportación. Tu idea queda unida al proyecto.</p></div></article>
+            <article><span>03</span><div><h3>Descubre en qué se convierte</h3><p>Cuando se reúnen veinte piezas, llega el momento de convertirlas en una creación colectiva.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="last-cta">
+      <div class="last-orbit"><span>+</span></div>
+      <div class="eyebrow">03 / AHORA TE TOCA</div>
+      <h2>La próxima idea<br>puede empezar <em>aquí.</em></h2>
+      <p>No necesitas experiencia. Solo una pieza que aportar.</p>
+      <button class="btn btn-lime" id="create-bottom">Lanzar un experimento <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-symbol">2<span>0</span></span><span>PIE<span class="brand-soft">ZAS</span></span></a><span>HECHO ENTRE TODOS · 2026</span><a href="#experimentos">Volver arriba ↑</a></footer>
+
+  <dialog class="modal" id="create-modal">
+    <form class="modal-panel" id="create-form">
+      <button class="close" type="button" data-close="create-modal" aria-label="Cerrar">×</button>
+      <div class="eyebrow muted">NUEVO EXPERIMENTO / 01</div>
+      <h2>Empieza algo<br><em>inesperado.</em></h2>
+      <label for="project-title">Nombre de la idea</label>
+      <input id="project-title" name="title" maxlength="58" placeholder="Ej. Inventemos un planeta nuevo" required>
+      <label for="project-description">¿Qué vais a construir?</label>
+      <textarea id="project-description" name="description" rows="3" maxlength="180" placeholder="Explica qué puede aportar cada persona..." required></textarea>
+      <label for="project-type">Tipo de experimento</label>
+      <select id="project-type" name="type"><option value="world">Crear un mundo</option><option value="story">Inventar una historia</option><option value="object">Diseñar un objeto</option></select>
+      <div class="visibility-label">¿Quién puede encontrarlo?</div>
+      <div class="visibility-options">
+        <label class="visibility-option"><input type="radio" name="visibility" value="public" checked><span><b>◉ Público</b><small>Aparece en explorar.</small></span></label>
+        <label class="visibility-option"><input type="radio" name="visibility" value="private"><span><b>⌑ Privado</b><small>Solo visible desde tu espacio.</small></span></label>
+      </div>
+      <div class="hint"><span>✳</span><span>20 plazas. Una pieza por participante. En esta demo, los proyectos se guardan localmente.</span></div>
+      <button class="btn btn-lime btn-full" type="submit">Crear proyecto <span>↗</span></button>
+      <p class="error" id="create-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="detail-modal">
+    <div class="modal-panel detail-panel">
+      <button class="close" type="button" data-close="detail-modal" aria-label="Cerrar">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="piece-modal">
+    <form class="modal-panel" id="piece-form">
+      <button class="close" type="button" data-close="piece-modal" aria-label="Cerrar">×</button>
+      <div class="eyebrow muted">TU PIEZA / TU HUELLA</div>
+      <h2>Añade algo<br><em>que importe.</em></h2>
+      <label for="participant-name">Tu nombre o apodo</label>
+      <input id="participant-name" name="name" maxlength="24" placeholder="¿Cómo te llamamos?" required>
+      <label for="piece-text">Tu aportación</label>
+      <textarea id="piece-text" name="piece" rows="4" maxlength="240" placeholder="Una idea, detalle o elemento que sume..." required></textarea>
+      <div class="hint"><span>✳</span><span>Una aportación por navegador en cada experimento en esta versión demo.</span></div>
+      <button class="btn btn-lime btn-full" type="submit">Añadir mi pieza <span>↗</span></button>
+      <p class="error" id="piece-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
